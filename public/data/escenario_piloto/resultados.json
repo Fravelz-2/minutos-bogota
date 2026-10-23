@@ -1,0 +1,29 @@
+{
+  "escenario": {
+    "id": "esc_carril_pref_an_piloto",
+    "tipo": "carril_pref",
+    "nombre": "Carril preferencial Autopista Norte (piloto)",
+    "descripcion": "Supuesto v1: \u221215% en factor_proxy de demora en el corredor.",
+    "baselineCorteId": "corte_piloto_an_100_170",
+    "estado": "publicado",
+    "geometriaPath": "escenarios/esc_carril_pref_an_piloto/geometria.geojson",
+    "resultadosPath": "escenarios/esc_carril_pref_an_piloto/resultados.json",
+    "costoCapexMin": 80000000000.0,
+    "costoCapexMax": 150000000000.0,
+    "moneda": "COP",
+    "fuenteCosto": "Orden de magnitud interno (no presupuesto oficial)",
+    "supuestos": "factor_proxy \u00d7 0.85 en tramos del corredor; sin OSRM.",
+    "equidadBonus": false,
+    "confianza": "estimado",
+    "resultados": {
+      "deltaDemoraTotalMin": 17.577,
+      "eficienciaN": 0.0153,
+      "coberturaN": 0.2757,
+      "equidadN": 0.4,
+      "valeLaPena": 0.2088,
+      "veredicto": "no",
+      "lengthBeneficiadaM": 68931.59
+    }
+  },
+  "tramosCount": 522
+}

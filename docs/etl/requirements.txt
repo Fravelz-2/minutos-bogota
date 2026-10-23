@@ -1,0 +1,5 @@
+requests>=2.34.2
+shapely>=2.2.0
+pytest>=9.1.1
+google-cloud-firestore>=2.34.0
+google-cloud-storage>=3.16.0

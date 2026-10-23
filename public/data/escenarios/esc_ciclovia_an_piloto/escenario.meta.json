@@ -1,0 +1,26 @@
+{
+  "id": "esc_ciclovia_an_piloto",
+  "tipo": "ciclovia",
+  "nombre": "Ciclovía paralela Autopista Norte",
+  "descripcion": "Supuesto v1: −8% en demora relativa en el corredor (modo blando).",
+  "baselineCorteId": "corte_piloto_an_100_170",
+  "estado": "publicado",
+  "geometriaPath": "escenarios/esc_ciclovia_an_piloto/geometria.geojson",
+  "resultadosPath": "escenarios/esc_ciclovia_an_piloto/resultados.json",
+  "costoCapexMin": 15000000000,
+  "costoCapexMax": 40000000000,
+  "moneda": "COP",
+  "fuenteCosto": "Orden de magnitud interno (no presupuesto oficial)",
+  "supuestos": "factor de demora × 0.92 en tramos del corredor; sin OSRM.",
+  "equidadBonus": true,
+  "confianza": "estimado",
+  "resultados": {
+    "deltaDemoraTotalMin": 9.2,
+    "eficienciaN": 0.42,
+    "coberturaN": 0.35,
+    "equidadN": 0.7,
+    "valeLaPena": 0.48,
+    "veredicto": "dudoso",
+    "lengthBeneficiadaM": 68931.59
+  }
+}

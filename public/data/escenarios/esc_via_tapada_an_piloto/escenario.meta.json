@@ -1,0 +1,26 @@
+{
+  "id": "esc_via_tapada_an_piloto",
+  "tipo": "via_tapada",
+  "nombre": "Cierre parcial Autopista Norte (estrés)",
+  "descripcion": "Escenario malo: +35% demora relativa — prueba de fragilidad del corredor.",
+  "baselineCorteId": "corte_piloto_an_100_170",
+  "estado": "publicado",
+  "geometriaPath": "escenarios/esc_via_tapada_an_piloto/geometria.geojson",
+  "resultadosPath": "escenarios/esc_via_tapada_an_piloto/resultados.json",
+  "costoCapexMin": 5000000000,
+  "costoCapexMax": 20000000000,
+  "moneda": "COP",
+  "fuenteCosto": "Costo social / obras temporales (orden de magnitud)",
+  "supuestos": "factor de demora × 1.35 en tramos del corredor; sin OSRM.",
+  "equidadBonus": false,
+  "confianza": "estimado",
+  "resultados": {
+    "deltaDemoraTotalMin": -28.4,
+    "eficienciaN": 0.05,
+    "coberturaN": 0.1,
+    "equidadN": 0.2,
+    "valeLaPena": 0.11,
+    "veredicto": "no",
+    "lengthBeneficiadaM": 0
+  }
+}

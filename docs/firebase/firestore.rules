@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/authors/$(request.auth.uid));
+    }
+
+    match /authors/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /cortes/{corteId} {
+      allow read: if resource.data.estado == 'publicado' || isAuthor();
+      allow create, update: if isAuthor();
+      allow delete: if isAuthor();
+    }
+
+    match /escenarios/{escenarioId} {
+      allow read: if resource.data.estado == 'publicado' || isAuthor();
+      allow create, update: if isAuthor();
+      allow delete: if isAuthor();
+    }
+  }
+}

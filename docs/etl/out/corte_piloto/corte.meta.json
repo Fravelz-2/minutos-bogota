@@ -1,0 +1,33 @@
+{
+  "id": "corte_piloto_an_100_170",
+  "titulo": "Corte piloto — Autopista Norte",
+  "hallazgo": "En Autopista Norte (Calle 100–170), tramos en rojo demoran hasta 0.9 min vs flujo libre (proxy estimado OSM + factores v1).",
+  "estado": "publicado",
+  "vigente": true,
+  "destacado": true,
+  "capaDestacada": "congestion",
+  "bbox": {
+    "west": -74.08,
+    "south": 4.68,
+    "east": -74.04,
+    "north": 4.76
+  },
+  "corredor": "autopista_norte_100_170",
+  "tramosPath": "cortes/corte_piloto_an_100_170/tramos.geojson",
+  "fuentes": [
+    {
+      "nombre": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org",
+      "nota": "Geometría vial"
+    },
+    {
+      "nombre": "Fórmulas v1",
+      "nota": "Proxy demora estimado"
+    }
+  ],
+  "resumen": {
+    "tramos": 522,
+    "demoraRatioP95": 1.7,
+    "demoraMaxMin": 0.87
+  }
+}
