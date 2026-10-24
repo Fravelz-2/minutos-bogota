@@ -26,7 +26,7 @@ Site at [minutos-bogota.vercel.app](https://minutos-bogota.vercel.app), with CI 
   </a>
 </p>
 
-## ✨ Features
+## Features
 
 - Maps and mobility statuses.
 - CI in `ci.yml` and `pnpm test`.
@@ -35,12 +35,12 @@ Site at [minutos-bogota.vercel.app](https://minutos-bogota.vercel.app), with CI 
 > [!NOTE]
 > It can be shown as a lab. Opening it still needs a license and taking the repo out of private.
 
-## 🛠️ Tech stack
+## Tech stack
 
 - **Next.js and React** — the lab.
 - **pnpm** — `pnpm dev`, `pnpm test`, `pnpm ci`.
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 cp .env.example .env.local
@@ -51,14 +51,14 @@ pnpm dev
 > [!IMPORTANT]
 > Copy `.env.example` to `.env.local`. CI uses `ci.yml`.
 
-## 📖 Usage
+## Usage
 
 `pnpm test` runs the suite. `pnpm ci` is the local check shortcut.
 
 > [!TIP]
 > Show it as a map lab, and say that it is still private.
 
-## 🤝 Contributing
+## Contributing
 
 > [!CAUTION]
 > A live private site is not a public piece. The license is missing too.
@@ -68,6 +68,6 @@ Repository by [FraVelz](https://github.com/FraVelz). The repository is private.
 > [!WARNING]
 > Do not commit `.env.local`.
 
-## 📄 License
+## License
 
 This repository does not include a license file.

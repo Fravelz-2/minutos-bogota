@@ -26,7 +26,7 @@ Sitio en [minutos-bogota.vercel.app](https://minutos-bogota.vercel.app), con CI 
   </a>
 </p>
 
-## ✨ Características
+## Características
 
 - Mapas y estados de movilidad.
 - CI en `ci.yml` y `pnpm test`.
@@ -35,12 +35,12 @@ Sitio en [minutos-bogota.vercel.app](https://minutos-bogota.vercel.app), con CI 
 > [!NOTE]
 > Se puede enseñar como laboratorio. Para abrirlo falta licencia y sacar el repo de privado.
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - **Next.js y React** — el laboratorio.
 - **pnpm** — `pnpm dev`, `pnpm test`, `pnpm ci`.
 
-## 🚀 Inicio rápido
+## Inicio rápido
 
 ```bash
 cp .env.example .env.local
@@ -51,14 +51,14 @@ pnpm dev
 > [!IMPORTANT]
 > Copia `.env.example` a `.env.local`. CI usa `ci.yml`.
 
-## 📖 Uso
+## Uso
 
 `pnpm test` corre la suite. `pnpm ci` es el atajo local del chequeo.
 
 > [!TIP]
 > Muéstralo como laboratorio de mapas, con la frase de que sigue privado.
 
-## 🤝 Contribuir
+## Contribuir
 
 > [!CAUTION]
 > Un sitio en línea y privado no es una pieza pública. La licencia tampoco está.
@@ -68,6 +68,6 @@ Repositorio de [FraVelz](https://github.com/FraVelz). El repositorio es privado.
 > [!WARNING]
 > No subas `.env.local`.
 
-## 📄 Licencia
+## Licencia
 
 Este repositorio no incluye un archivo de licencia.
