@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  buildRecommendations,
-  detectFocos,
-} from "./buildRecommendations";
+import { buildRecommendations, detectFocos } from "./buildRecommendations";
 import type { Escenario } from "@/lib/schemas";
 import type { TramosGeoJSON } from "@/lib/data/loadCorte";
 
@@ -11,7 +8,13 @@ const tramos = {
   features: [
     {
       type: "Feature",
-      geometry: { type: "LineString", coordinates: [[0, 0], [1, 1]] },
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [0, 0],
+          [1, 1],
+        ],
+      },
       properties: {
         name: "Autopista Norte",
         semaforo: "rojo",
@@ -20,7 +23,13 @@ const tramos = {
     },
     {
       type: "Feature",
-      geometry: { type: "LineString", coordinates: [[0, 0], [1, 1]] },
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [0, 0],
+          [1, 1],
+        ],
+      },
       properties: {
         name: "Autopista Norte",
         semaforo: "rojo",
@@ -29,7 +38,13 @@ const tramos = {
     },
     {
       type: "Feature",
-      geometry: { type: "LineString", coordinates: [[0, 0], [1, 1]] },
+      geometry: {
+        type: "LineString",
+        coordinates: [
+          [0, 0],
+          [1, 1],
+        ],
+      },
       properties: {
         name: "Calle lateral",
         semaforo: "verde",
@@ -39,7 +54,10 @@ const tramos = {
   ],
 } as TramosGeoJSON;
 
-function esc(partial: Partial<Escenario> & Pick<Escenario, "id" | "tipo" | "nombre" | "resultados">): Escenario {
+function esc(
+  partial: Partial<Escenario> &
+    Pick<Escenario, "id" | "tipo" | "nombre" | "resultados">,
+): Escenario {
   return {
     descripcion: "d",
     baselineCorteId: "c1",
@@ -69,7 +87,13 @@ describe("buildRecommendations", () => {
       features: [
         {
           type: "Feature",
-          geometry: { type: "LineString", coordinates: [[0, 0], [1, 1]] },
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [0, 0],
+              [1, 1],
+            ],
+          },
           properties: {
             name: "Tramo roto",
             semaforo: "rojo",
@@ -78,7 +102,13 @@ describe("buildRecommendations", () => {
         },
         {
           type: "Feature",
-          geometry: { type: "LineString", coordinates: [[0, 0], [1, 1]] },
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [0, 0],
+              [1, 1],
+            ],
+          },
           properties: {
             name: "Tramo NaN",
             semaforo: "rojo",

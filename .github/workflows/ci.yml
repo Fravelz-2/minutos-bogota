@@ -36,8 +36,15 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      - name: Format check
+        run: pnpm run format:check
+
       - name: Unit tests
         run: pnpm test
+
+      - name: React Doctor
+        continue-on-error: true
+        run: pnpm run react:doctor
 
       - name: Build
         run: pnpm run build
