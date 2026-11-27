@@ -60,7 +60,10 @@ function parseFiniteNumber(raw: string, fallback: number): number {
 
 export function validateEscenarioDraft(draft: EscenarioDraft): string[] {
   const errors: string[] = [];
-  if (!Number.isFinite(draft.costoCapexMin) || !Number.isFinite(draft.costoCapexMax)) {
+  if (
+    !Number.isFinite(draft.costoCapexMin) ||
+    !Number.isFinite(draft.costoCapexMax)
+  ) {
     errors.push("CAPEX: introduce números válidos");
   }
   const parsed = EscenarioSchema.safeParse({
@@ -128,7 +131,8 @@ export function EscenarioEditor({
       <h2 className="text-lg font-semibold">Escenario</h2>
       {malo ? (
         <p className="text-xs text-amber-800">
-          Tipo “malo”: visible en catálogo, excluido del ranking de recomendaciones.
+          Tipo “malo”: visible en catálogo, excluido del ranking de
+          recomendaciones.
         </p>
       ) : null}
       <label className="block text-sm">
@@ -174,7 +178,9 @@ export function EscenarioEditor({
           className="mt-1 w-full rounded border px-3 py-2"
           value={draft.baselineCorteId}
           disabled={disabled}
-          onChange={(e) => setDraft({ ...draft, baselineCorteId: e.target.value })}
+          onChange={(e) =>
+            setDraft({ ...draft, baselineCorteId: e.target.value })
+          }
         />
       </label>
       <div className="grid grid-cols-2 gap-3">
@@ -183,7 +189,9 @@ export function EscenarioEditor({
           <input
             type="number"
             className="mt-1 w-full rounded border px-3 py-2"
-            value={Number.isFinite(draft.costoCapexMin) ? draft.costoCapexMin : ""}
+            value={
+              Number.isFinite(draft.costoCapexMin) ? draft.costoCapexMin : ""
+            }
             disabled={disabled}
             onChange={(e) =>
               setDraft({
@@ -198,7 +206,9 @@ export function EscenarioEditor({
           <input
             type="number"
             className="mt-1 w-full rounded border px-3 py-2"
-            value={Number.isFinite(draft.costoCapexMax) ? draft.costoCapexMax : ""}
+            value={
+              Number.isFinite(draft.costoCapexMax) ? draft.costoCapexMax : ""
+            }
             disabled={disabled}
             onChange={(e) =>
               setDraft({
@@ -219,7 +229,9 @@ export function EscenarioEditor({
           onChange={(e) => onFile(e.target.files?.[0] ?? null)}
         />
         <span className="mt-1 block text-xs text-stone-500">
-          {geoReady ? "Archivo listo para Storage." : "Opcional si ya existe en Storage."}
+          {geoReady
+            ? "Archivo listo para Storage."
+            : "Opcional si ya existe en Storage."}
         </span>
       </label>
       <label className="flex items-center gap-2 text-sm">
@@ -241,7 +253,9 @@ export function EscenarioEditor({
           type="checkbox"
           checked={draft.equidadBonus}
           disabled={disabled}
-          onChange={(e) => setDraft({ ...draft, equidadBonus: e.target.checked })}
+          onChange={(e) =>
+            setDraft({ ...draft, equidadBonus: e.target.checked })
+          }
         />
         Bonus equidad
       </label>

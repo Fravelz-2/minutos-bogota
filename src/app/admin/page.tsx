@@ -97,7 +97,10 @@ export default function AdminPage() {
   const [escFile, setEscFile] = useState<File | null>(null);
   const [escList, setEscList] = useState<Escenario[]>([]);
 
-  const corteErrors = useMemo(() => validateCorteDraft(corteDraft), [corteDraft]);
+  const corteErrors = useMemo(
+    () => validateCorteDraft(corteDraft),
+    [corteDraft],
+  );
   const escErrors = useMemo(() => validateEscenarioDraft(escDraft), [escDraft]);
 
   useEffect(() => {
@@ -244,9 +247,7 @@ export default function AdminPage() {
       setMessage(`Corte ${id} actualizado (${corteDraft.estado}).`);
     } catch (err) {
       setMessage(
-        err instanceof Error
-          ? err.message
-          : "No se pudo publicar el corte.",
+        err instanceof Error ? err.message : "No se pudo publicar el corte.",
       );
     } finally {
       setPublishBusy(false);
@@ -310,8 +311,8 @@ export default function AdminPage() {
       <main className="mx-auto max-w-3xl px-4 py-10">
         <h1 className="text-2xl font-semibold">Admin</h1>
         <p className="mt-2 text-stone-600">
-          Configura `NEXT_PUBLIC_FIREBASE_*` en `.env.local`. Puedes editar borradores
-          locales y abrir preview.
+          Configura `NEXT_PUBLIC_FIREBASE_*` en `.env.local`. Puedes editar
+          borradores locales y abrir preview.
         </p>
         <div className="mt-6">
           <CorteEditor

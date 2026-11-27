@@ -212,10 +212,10 @@ En la web se busca esta experiencia:
 
 Separación de poderes:
 
-| Rol | Puede |
-|---|---|
-| Autor | Disparar diagnósticos, publicar instantáneas, crear/editar escenarios X→Y, costos, operación |
-| Visitante | Explorar mapa, elegir qué ver, comparar escenarios ya publicados |
+| Rol       | Puede                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------- |
+| Autor     | Disparar diagnósticos, publicar instantáneas, crear/editar escenarios X→Y, costos, operación |
+| Visitante | Explorar mapa, elegir qué ver, comparar escenarios ya publicados                             |
 
 ## Criterio “¿vale la pena?” y salida de decisión (cerrado)
 
@@ -332,69 +332,69 @@ Misma experiencia útil en móvil y desktop: mapa, escenarios, C/B, recomendacio
 Fuente: `docs/ideas/02-cuestionario-decisiones-pendientes.md`  
 Criterio: **completo en capacidad, sobrio en la primera vista**; el usuario activa lo que quiere ver.
 
-| Área | Decisión |
-|---|---|
-| Primera pantalla | Mapa full + hallazgo breve + CTA (sin panel denso al abrir) |
-| Marca | Minutos Bogotá + subtítulo (laboratorio de movilidad) |
-| Look | Diurna sobria; sans expresiva; mapa light; satélite opt-in técnico |
-| Capas | Congestión on al cargar (apagable); chips/temas; detalle en técnico |
-| Tramo | Popup ciudadano; panel denso en técnico |
-| Comparar escenario | Toggle realidad↔escenario; split opt-in técnico |
-| Números ciudadanos | Minutos + semáforo |
-| Escenarios día 1 | 3–5 bien hechos (catálogo escala después) |
-| Vale la pena | 3 barras + costo + veredicto |
-| Costos | Orden de magnitud (ciudadano) / rango COP (técnico) |
-| Recomendaciones | Top 3 narrado; detalle focos→tipos→ranking debajo |
-| Escenarios malos | En catálogo; fuera del ranking “mejores formas” |
-| Historial | Timeline desktop / lista móvil; viajar + comparar; título + badge Vigente |
-| Modo técnico | Capas/números/fuentes + meta ETL + descarga; recuerda en localStorage + URL |
-| Admin MVP | CRUD + publicar + pipeline + dibujar (trazo / vías / archivo) |
-| Acceso admin | Solo autor ahora; whitelist después |
-| Publicación | Borrador + publish explícito + preview |
-| Datos | Badge+leyenda; proxy+“sin dato”; fuentes en pie/modal (+ tooltips técnico) |
-| Ritmo | Esporádico bajo demanda |
-| MVP listo | Vistas completas + reco/focos con datos reales |
-| Landing | La app es la landing |
-| Dominio | Después del primer deploy (Vercel mientras) |
-| Analítica / feedback | Privacy-first; form ahora, comentarios después |
-| Narrativa | Horas + desigualdad; marca en app, firma en About; disclaimer pie+C/B |
-| ETL / OTP | Local+docs → worker luego; OTP fase 2 |
-| Calidad / OSS | Auto-bloquea publicar si falla; repo privado hasta MVP usable |
-| Siguiente | Visión → wireframes → scaffold; diseño nivel medio |
+| Área                 | Decisión                                                                    |
+| -------------------- | --------------------------------------------------------------------------- |
+| Primera pantalla     | Mapa full + hallazgo breve + CTA (sin panel denso al abrir)                 |
+| Marca                | Minutos Bogotá + subtítulo (laboratorio de movilidad)                       |
+| Look                 | Diurna sobria; sans expresiva; mapa light; satélite opt-in técnico          |
+| Capas                | Congestión on al cargar (apagable); chips/temas; detalle en técnico         |
+| Tramo                | Popup ciudadano; panel denso en técnico                                     |
+| Comparar escenario   | Toggle realidad↔escenario; split opt-in técnico                             |
+| Números ciudadanos   | Minutos + semáforo                                                          |
+| Escenarios día 1     | 3–5 bien hechos (catálogo escala después)                                   |
+| Vale la pena         | 3 barras + costo + veredicto                                                |
+| Costos               | Orden de magnitud (ciudadano) / rango COP (técnico)                         |
+| Recomendaciones      | Top 3 narrado; detalle focos→tipos→ranking debajo                           |
+| Escenarios malos     | En catálogo; fuera del ranking “mejores formas”                             |
+| Historial            | Timeline desktop / lista móvil; viajar + comparar; título + badge Vigente   |
+| Modo técnico         | Capas/números/fuentes + meta ETL + descarga; recuerda en localStorage + URL |
+| Admin MVP            | CRUD + publicar + pipeline + dibujar (trazo / vías / archivo)               |
+| Acceso admin         | Solo autor ahora; whitelist después                                         |
+| Publicación          | Borrador + publish explícito + preview                                      |
+| Datos                | Badge+leyenda; proxy+“sin dato”; fuentes en pie/modal (+ tooltips técnico)  |
+| Ritmo                | Esporádico bajo demanda                                                     |
+| MVP listo            | Vistas completas + reco/focos con datos reales                              |
+| Landing              | La app es la landing                                                        |
+| Dominio              | Después del primer deploy (Vercel mientras)                                 |
+| Analítica / feedback | Privacy-first; form ahora, comentarios después                              |
+| Narrativa            | Horas + desigualdad; marca en app, firma en About; disclaimer pie+C/B       |
+| ETL / OTP            | Local+docs → worker luego; OTP fase 2                                       |
+| Calidad / OSS        | Auto-bloquea publicar si falla; repo privado hasta MVP usable               |
+| Siguiente            | Visión → wireframes → scaffold; diseño nivel medio                          |
 
 ## Decisiones
 
-| Tema | Decisión | Estado |
-|---|---|---|
-| Nombre del repo | `minutos-bogota` | Hecho |
-| Idioma UI MVP | Solo español | Hecho |
-| Tono UI pública | Híbrida (ciudadana + modo técnico) | Hecho |
-| Modo técnico | Interruptor visible en la UI | Hecho |
-| Dispositivos | Responsive día 1 (móvil + desktop) | Hecho |
-| UI/producto (42) | Inferido — ver cuestionario 02 | Hecho |
-| Enfoque | Problema real + evidencia ciudadana | Hecho |
-| Usuario | Planeadores (C), con capa ciudadana | Hecho |
-| Producto núcleo | Diagnóstico + escenarios + recomendación de acción | Hecho |
-| Escala inicial | Bogotá + 20 municipios (Encuesta Movilidad 2023) | Hecho |
-| Catálogo intervenciones v1 | 10 tipos (ver planes/02) | Hecho |
-| Métrica estrella | Congestión / demora relativa por tramo | Hecho |
-| Intervenciones | Catálogo amplio buenos↔malos, curado por autor | Hecho |
-| Baseline | Realidad actual publicada | Hecho |
-| Historial | Público, cortes destacados elegidos por autor | Hecho |
-| Modos | Multimodal amplio | Hecho |
-| Vale la pena | Eficiencia + cobertura + equidad + costo aprox. | Hecho |
-| Recomendaciones | Focos + tipos sugeridos + ranking de escenarios | Hecho |
-| Ritmo diagnósticos | Bajo demanda del autor | Hecho |
-| Producto | Web interactiva pública (solo lectura) | Hecho |
-| Vistas públicas MVP | Mapa + capas + escenarios + C/B + reco + historial | Hecho |
-| Control | Centralizado en el autor | Hecho |
-| Autoría | Consola `/admin` + Firebase Auth | Hecho |
-| Temporalidad datos | Instantáneas publicadas, no live continuo | Hecho |
-| Diagnósticos | Flexibles (global o focal); capas seleccionables | Hecho |
-| Datos | Máxima realidad: abiertos + proxies + creador | Hecho |
-| Enfoque MVP | 2 — Grafo multimodal + recálculo | Hecho |
-| Enfoque largo plazo | 3 — Modelo 4 etapas (post-tracción) | Hecho |
-| Detalle geográfico MVP | Alto detalle en casi toda la región (aspiración D) | Hecho |
-| Stack base | Next.js + Vercel | Hecho |
-| Stack mapa/datos | MapLibre + deck.gl + Firebase + ETL offline | Hecho |
-| Simulación total hiperrealista | Fuera de alcance MVP (= parte del plan 3) | Hecho |
+| Tema                           | Decisión                                           | Estado |
+| ------------------------------ | -------------------------------------------------- | ------ |
+| Nombre del repo                | `minutos-bogota`                                   | Hecho  |
+| Idioma UI MVP                  | Solo español                                       | Hecho  |
+| Tono UI pública                | Híbrida (ciudadana + modo técnico)                 | Hecho  |
+| Modo técnico                   | Interruptor visible en la UI                       | Hecho  |
+| Dispositivos                   | Responsive día 1 (móvil + desktop)                 | Hecho  |
+| UI/producto (42)               | Inferido — ver cuestionario 02                     | Hecho  |
+| Enfoque                        | Problema real + evidencia ciudadana                | Hecho  |
+| Usuario                        | Planeadores (C), con capa ciudadana                | Hecho  |
+| Producto núcleo                | Diagnóstico + escenarios + recomendación de acción | Hecho  |
+| Escala inicial                 | Bogotá + 20 municipios (Encuesta Movilidad 2023)   | Hecho  |
+| Catálogo intervenciones v1     | 10 tipos (ver planes/02)                           | Hecho  |
+| Métrica estrella               | Congestión / demora relativa por tramo             | Hecho  |
+| Intervenciones                 | Catálogo amplio buenos↔malos, curado por autor     | Hecho  |
+| Baseline                       | Realidad actual publicada                          | Hecho  |
+| Historial                      | Público, cortes destacados elegidos por autor      | Hecho  |
+| Modos                          | Multimodal amplio                                  | Hecho  |
+| Vale la pena                   | Eficiencia + cobertura + equidad + costo aprox.    | Hecho  |
+| Recomendaciones                | Focos + tipos sugeridos + ranking de escenarios    | Hecho  |
+| Ritmo diagnósticos             | Bajo demanda del autor                             | Hecho  |
+| Producto                       | Web interactiva pública (solo lectura)             | Hecho  |
+| Vistas públicas MVP            | Mapa + capas + escenarios + C/B + reco + historial | Hecho  |
+| Control                        | Centralizado en el autor                           | Hecho  |
+| Autoría                        | Consola `/admin` + Firebase Auth                   | Hecho  |
+| Temporalidad datos             | Instantáneas publicadas, no live continuo          | Hecho  |
+| Diagnósticos                   | Flexibles (global o focal); capas seleccionables   | Hecho  |
+| Datos                          | Máxima realidad: abiertos + proxies + creador      | Hecho  |
+| Enfoque MVP                    | 2 — Grafo multimodal + recálculo                   | Hecho  |
+| Enfoque largo plazo            | 3 — Modelo 4 etapas (post-tracción)                | Hecho  |
+| Detalle geográfico MVP         | Alto detalle en casi toda la región (aspiración D) | Hecho  |
+| Stack base                     | Next.js + Vercel                                   | Hecho  |
+| Stack mapa/datos               | MapLibre + deck.gl + Firebase + ETL offline        | Hecho  |
+| Simulación total hiperrealista | Fuera de alcance MVP (= parte del plan 3)          | Hecho  |

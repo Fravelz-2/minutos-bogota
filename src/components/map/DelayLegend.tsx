@@ -28,7 +28,7 @@ export function DelayLegend() {
         </span>
       ))}
       <span
-        className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-amber-900"
+        className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-amber-900 uppercase"
         title="Los tiempos se estiman con datos proxy; no son mediciones oficiales en tiempo real."
       >
         estimado / proxy

@@ -11,39 +11,40 @@ El laboratorio cubre **Bogotá D.C. + municipios vecinos de su área de influenc
 ## Incluidos (v1)
 
 ### Distrito
+
 - Bogotá D.C. (todas las localidades, incluido Sumapaz si hay dato; en práctica el foco urbano/periurbano)
 
 ### Municipios vecinos (20 — Encuesta de Movilidad 2023)
 
-1. Bojacá  
-2. Cajicá  
-3. Chía  
-4. Cota  
-5. El Rosal  
-6. La Calera  
-7. Facatativá  
-8. Funza  
-9. Gachancipá  
-10. Madrid  
-11. Mosquera  
-12. Sibaté  
-13. Soacha  
-14. Sopó  
-15. Tabio  
-16. Tenjo  
-17. Tocancipá  
-18. Zipaquirá  
-19. Choachí  
-20. Subachoque  
+1. Bojacá
+2. Cajicá
+3. Chía
+4. Cota
+5. El Rosal
+6. La Calera
+7. Facatativá
+8. Funza
+9. Gachancipá
+10. Madrid
+11. Mosquera
+12. Sibaté
+13. Soacha
+14. Sopó
+15. Tabio
+16. Tenjo
+17. Tocancipá
+18. Zipaquirá
+19. Choachí
+20. Subachoque
 
 Fuente de referencia: SDM / Observatorio — Encuesta de Movilidad 2023 (Bogotá y municipios vecinos del área de influencia).
 
 ## Implicaciones técnicas
 
-- **OSM / grafo:** recortar extracto a un bbox o polígono que cubra estos municipios (+ margen).  
-- **TP:** GTFS TM/SITP cubre sobre todo Bogotá; en municipios usar OSM + lo que exista; etiquetar confianza.  
-- **Congestión:** indicadores OMB más fuertes en Bogotá; en región, proxies + lo publicable.  
-- **Equidad / cobertura:** poder agregar métricas por municipio y por localidad de Bogotá.  
+- **OSM / grafo:** recortar extracto a un bbox o polígono que cubra estos municipios (+ margen).
+- **TP:** GTFS TM/SITP cubre sobre todo Bogotá; en municipios usar OSM + lo que exista; etiquetar confianza.
+- **Congestión:** indicadores OMB más fuertes en Bogotá; en región, proxies + lo publicable.
+- **Equidad / cobertura:** poder agregar métricas por municipio y por localidad de Bogotá.
 - **Escenarios regionales:** tren/RegioTram y cables cobran sentido precisamente por este perímetro (ej. Soacha, Facatativá, Zipaquirá…).
 
 ## Bbox aproximado (orientativo, a refinar con polígonos oficiales)
@@ -53,8 +54,8 @@ El ETL debe preferir **polígonos municipales** (DANE/IDECA/OSM) sobre un rectá
 
 ## Fuera de v1 (posible ampliación)
 
-- Otros municipios de Cundinamarca más lejanos  
-- Integración formal Sabana completa más allá de los 20  
+- Otros municipios de Cundinamarca más lejanos
+- Integración formal Sabana completa más allá de los 20
 - Cualquier ampliación se documenta como v2 del área de estudio
 
 ## Relación con detalle D

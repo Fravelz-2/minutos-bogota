@@ -12,7 +12,7 @@ export function FocoDetail({ focos }: { focos: Foco[] }) {
 
   return (
     <div className="mt-3 border-t border-stone-200 pt-2">
-      <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+      <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
         Focos de demora → tipos sugeridos
       </p>
       <ul className="mt-1 space-y-1 text-xs text-stone-600">

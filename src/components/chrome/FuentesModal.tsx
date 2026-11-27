@@ -100,11 +100,15 @@ export function FuentesModal({ corte }: { corte: Corte }) {
               </button>
             </div>
             <p className="mt-1 text-xs text-stone-500">
-              Datos y referencias usadas en este corte. Pulsa Escape para cerrar.
+              Datos y referencias usadas en este corte. Pulsa Escape para
+              cerrar.
             </p>
             <ul className="mt-3 space-y-2 text-sm text-stone-700">
               {corte.fuentes.map((f) => (
-                <li key={f.nombre} className="rounded border border-stone-200 p-2">
+                <li
+                  key={f.nombre}
+                  className="rounded border border-stone-200 p-2"
+                >
                   <p className="font-medium">{f.nombre}</p>
                   {f.nota ? <p className="text-stone-500">{f.nota}</p> : null}
                   {f.url ? (
@@ -115,7 +119,10 @@ export function FuentesModal({ corte }: { corte: Corte }) {
                       rel="noopener noreferrer"
                     >
                       Abrir fuente
-                      <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                      <span className="sr-only">
+                        {" "}
+                        (se abre en una pestaña nueva)
+                      </span>
                     </a>
                   ) : null}
                 </li>

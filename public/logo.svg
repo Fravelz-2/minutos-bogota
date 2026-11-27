@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="20" x2="220" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded tile -->
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)"/>
+  <!-- soft inner ring -->
+  <circle cx="128" cy="128" r="78" fill="none" stroke="#f5f5f4" stroke-width="10" opacity="0.92"/>
+  <!-- minute ticks (12) -->
+  <g stroke="#f5f5f4" stroke-linecap="round" opacity="0.85">
+    <line x1="128" y1="58" x2="128" y2="70" stroke-width="8"/>
+    <line x1="128" y1="186" x2="128" y2="198" stroke-width="8"/>
+    <line x1="58" y1="128" x2="70" y2="128" stroke-width="8"/>
+    <line x1="186" y1="128" x2="198" y2="128" stroke-width="8"/>
+    <line x1="78.5" y1="78.5" x2="87" y2="87" stroke-width="6"/>
+    <line x1="169" y1="169" x2="177.5" y2="177.5" stroke-width="6"/>
+    <line x1="177.5" y1="78.5" x2="169" y2="87" stroke-width="6"/>
+    <line x1="87" y1="169" x2="78.5" y2="177.5" stroke-width="6"/>
+  </g>
+  <!-- hour hand -->
+  <line x1="128" y1="128" x2="128" y2="86" stroke="#f5f5f4" stroke-width="12" stroke-linecap="round"/>
+  <!-- minute hand (longer, accent) -->
+  <line x1="128" y1="128" x2="168" y2="78" stroke="#fafaf9" stroke-width="10" stroke-linecap="round"/>
+  <!-- hub -->
+  <circle cx="128" cy="128" r="12" fill="#fafaf9"/>
+  <!-- small map pin suggesting Bogotá -->
+  <path d="M188 168c0-12.7 10.3-23 23-23s23 10.3 23 23c0 17-23 35-23 35s-23-18-23-35z" fill="#fafaf9"/>
+  <circle cx="211" cy="166" r="7.5" fill="#0f766e"/>
+</svg>

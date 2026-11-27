@@ -56,10 +56,16 @@ export function TramoPopup({
     const confianza = String(p.confianza ?? "—");
 
     return (
-      <div className="max-w-xs text-sm text-stone-800" role="dialog" aria-label={`Tramo ${name}`}>
-        <p className="font-semibold leading-snug">{name}</p>
+      <div
+        className="max-w-xs text-sm text-stone-800"
+        role="dialog"
+        aria-label={`Tramo ${name}`}
+      >
+        <p className="leading-snug font-semibold">{name}</p>
         {sinDato ? (
-          <p className="mt-0.5 text-amber-900">Sin dato de demora en este tramo.</p>
+          <p className="mt-0.5 text-amber-900">
+            Sin dato de demora en este tramo.
+          </p>
         ) : (
           <p className="mt-0.5">
             Demora ~{demoraMin ?? "—"} min ·{" "}
@@ -70,12 +76,14 @@ export function TramoPopup({
         {vistaTecnica ? (
           <div className="mt-1 space-y-0.5 border-t border-stone-200 pt-1 text-xs text-stone-500">
             <p>
-              t_ref {formatNum(p.t_ref_s)}s · t_obs {formatNum(p.t_obs_s)}s · ratio{" "}
-              {formatNum(p.demora_ratio, 2)}
+              t_ref {formatNum(p.t_ref_s)}s · t_obs {formatNum(p.t_obs_s)}s ·
+              ratio {formatNum(p.demora_ratio, 2)}
             </p>
             <p>Fuente: {String(p.fuente ?? "—")}</p>
             {p.highway ? <p>highway: {String(p.highway)}</p> : null}
-            {p.tramo_id ? <p className="font-mono text-[10px]">id: {String(p.tramo_id)}</p> : null}
+            {p.tramo_id ? (
+              <p className="font-mono text-[10px]">id: {String(p.tramo_id)}</p>
+            ) : null}
           </div>
         ) : null}
       </div>

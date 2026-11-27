@@ -37,7 +37,8 @@ export function validateCorteDraft(draft: CorteDraft): string[] {
   const errors: string[] = [];
   const parsed = CorteSchema.safeParse({
     ...draft,
-    fechaPublicacion: draft.estado === "publicado" ? new Date().toISOString() : null,
+    fechaPublicacion:
+      draft.estado === "publicado" ? new Date().toISOString() : null,
   });
   if (!parsed.success) {
     errors.push(...formatZodIssues(parsed.error.issues));

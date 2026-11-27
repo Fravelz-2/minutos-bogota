@@ -68,7 +68,7 @@ export function CostBenefitPanel({ escenario }: { escenario: Escenario }) {
 
   return (
     <div className="pointer-events-auto w-full max-w-sm rounded-md bg-white/95 p-3 shadow-sm backdrop-blur">
-      <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+      <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
         ¿Vale la pena?
       </p>
       <p className="mt-1 text-lg font-semibold text-stone-900">
@@ -78,7 +78,8 @@ export function CostBenefitPanel({ escenario }: { escenario: Escenario }) {
         </span>
       </p>
       <p className="mt-1 text-xs text-stone-500">
-        Aproximación independiente — no es presupuesto oficial ni medición en vivo.
+        Aproximación independiente — no es presupuesto oficial ni medición en
+        vivo.
       </p>
       <div className="mt-3 h-40 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -102,7 +103,8 @@ export function CostBenefitPanel({ escenario }: { escenario: Escenario }) {
       </p>
       {vistaTecnica ? (
         <p className="mt-1 text-xs text-stone-500">
-          Δ demora {formatDeltaMin(r.deltaDemoraTotalMin)} · {escenario.fuenteCosto}
+          Δ demora {formatDeltaMin(r.deltaDemoraTotalMin)} ·{" "}
+          {escenario.fuenteCosto}
         </p>
       ) : null}
     </div>

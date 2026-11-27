@@ -4,16 +4,16 @@ Aquí viven planes, datos, requisitos, arquitectura, el pipeline ETL y la config
 
 ## Carpetas
 
-| Carpeta | Para qué |
-|---|---|
-| `ideas/` | Lluvia de ideas, decisiones abiertas, notas de conversación |
+| Carpeta               | Para qué                                                    |
+| --------------------- | ----------------------------------------------------------- |
+| `ideas/`              | Lluvia de ideas, decisiones abiertas, notas de conversación |
 | `datos-estadisticas/` | Cifras, fuentes, límites de los datos, glosario de métricas |
-| `requisitos/` | Problema a resolver, usuarios, qué debe hacer el MVP |
-| `planes/` | Roadmap, fases, alcance por etapa |
-| `arquitectura/` | Cómo se estructura el sistema (datos → motor → vistas) |
-| `etl/` | Pipeline offline (Overpass → tramos → proxy → escenario) |
-| `firebase/` | Rules Firestore/Storage y seed de autor |
-| `superpowers/` | Specs y planes de implementación |
+| `requisitos/`         | Problema a resolver, usuarios, qué debe hacer el MVP        |
+| `planes/`             | Roadmap, fases, alcance por etapa                           |
+| `arquitectura/`       | Cómo se estructura el sistema (datos → motor → vistas)      |
+| `etl/`                | Pipeline offline (Overpass → tramos → proxy → escenario)    |
+| `firebase/`           | Rules Firestore/Storage y seed de autor                     |
+| `superpowers/`        | Specs y planes de implementación                            |
 
 ## Orden sugerido de llenado
 

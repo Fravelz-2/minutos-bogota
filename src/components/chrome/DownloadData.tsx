@@ -22,7 +22,9 @@ function downloadBlob(filename: string, content: string, type: string) {
 }
 
 function geojsonToCsv(fc: TramosGeoJSON): string {
-  const rows = [["tramo_id", "name", "demora_s", "demora_ratio", "semaforo", "confianza"]];
+  const rows = [
+    ["tramo_id", "name", "demora_s", "demora_ratio", "semaforo", "confianza"],
+  ];
   for (const f of fc.features) {
     const p = (f.properties ?? {}) as Record<string, unknown>;
     rows.push([
@@ -34,7 +36,9 @@ function geojsonToCsv(fc: TramosGeoJSON): string {
       String(p.confianza ?? ""),
     ]);
   }
-  return rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+  return rows
+    .map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(","))
+    .join("\n");
 }
 
 const btnClass =
@@ -69,7 +73,11 @@ export function DownloadData({ corteId, tramos, escenario, tramosEsc }: Props) {
         className={btnClass}
         aria-label={`Descargar CSV del corte ${corteId}`}
         onClick={() =>
-          downloadBlob(`${corteId}-tramos.csv`, geojsonToCsv(tramos), "text/csv")
+          downloadBlob(
+            `${corteId}-tramos.csv`,
+            geojsonToCsv(tramos),
+            "text/csv",
+          )
         }
       >
         CSV corte

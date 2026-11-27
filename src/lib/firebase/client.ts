@@ -25,11 +25,7 @@ function readConfig() {
 export function isFirebaseConfigured(): boolean {
   const c = readConfig();
   return Boolean(
-    c.apiKey &&
-      c.authDomain &&
-      c.projectId &&
-      c.storageBucket &&
-      c.appId,
+    c.apiKey && c.authDomain && c.projectId && c.storageBucket && c.appId,
   );
 }
 

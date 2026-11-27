@@ -156,7 +156,9 @@ export function MapView({
           );
         }}
       >
-        {showNavigation ? <NavigationControl position="top-right" showCompass={false} /> : null}
+        {showNavigation ? (
+          <NavigationControl position="top-right" showCompass={false} />
+        ) : null}
         <AttributionControl compact position="bottom-right" />
         {children}
       </Map>

@@ -44,8 +44,8 @@ Si hace falta algo usable muy pronto en pantalla, se puede usar un tramo corto t
 
 ## Resumen
 
-| Horizonte | Enfoque | Rol |
-|---|---|---|
-| Ahora / MVP | 2 — Grafo + recálculo | Construir y validar el laboratorio |
-| Largo plazo | 3 — Modelo 4 etapas | Profundizar cuando haya tracción / aliados |
-| Opcional puente | 1 — Declarativo | Solo si se necesita demo temprana |
+| Horizonte       | Enfoque               | Rol                                        |
+| --------------- | --------------------- | ------------------------------------------ |
+| Ahora / MVP     | 2 — Grafo + recálculo | Construir y validar el laboratorio         |
+| Largo plazo     | 3 — Modelo 4 etapas   | Profundizar cuando haya tracción / aliados |
+| Opcional puente | 1 — Declarativo       | Solo si se necesita demo temprana          |

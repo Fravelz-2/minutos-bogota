@@ -23,7 +23,7 @@ export function HistoryStrip({ cortes, onSelect }: Props) {
       className="pointer-events-auto w-full max-w-xl rounded-md bg-white/95 p-3 shadow-sm backdrop-blur"
       aria-label="Historial de cortes destacados"
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+      <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
         Historial destacado
       </p>
       <ul className="mt-2 flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
@@ -49,7 +49,7 @@ export function HistoryStrip({ cortes, onSelect }: Props) {
                   {c.titulo}
                 </span>
                 {c.vigente ? (
-                  <span className="mt-0.5 inline-block rounded bg-teal-800 px-1.5 py-0.5 text-[10px] font-medium uppercase text-white">
+                  <span className="mt-0.5 inline-block rounded bg-teal-800 px-1.5 py-0.5 text-[10px] font-medium text-white uppercase">
                     Vigente
                   </span>
                 ) : (

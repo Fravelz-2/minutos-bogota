@@ -2,9 +2,10 @@ export function DisclaimerFooter() {
   return (
     <footer className="pointer-events-auto max-w-xl space-y-1 text-[11px] leading-snug text-stone-500">
       <p>
-        Proyecto independiente de planificación ciudadana. No es un producto oficial de la
-        Alcaldía ni de operadores de transporte. Los costos y demoras son aproximaciones /
-        proxies etiquetados — no presupuesto ni medición en vivo.
+        Proyecto independiente de planificación ciudadana. No es un producto
+        oficial de la Alcaldía ni de operadores de transporte. Los costos y
+        demoras son aproximaciones / proxies etiquetados — no presupuesto ni
+        medición en vivo.
       </p>
       <p className="flex flex-wrap gap-3">
         <a

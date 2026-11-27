@@ -35,7 +35,7 @@ export function RecommendationsPanel({
       </button>
       {recoOpen ? (
         <div className="mt-2 rounded-md bg-white/95 p-3 shadow-sm backdrop-blur">
-          <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+          <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
             Mejores opciones
           </p>
           {recommendations.length === 0 ? (
@@ -47,21 +47,21 @@ export function RecommendationsPanel({
               {recommendations.map((r) => {
                 const key = escenarioKey(r.escenario);
                 return (
-                <li key={key}>
-                  <button
-                    type="button"
-                    className="w-full rounded border border-stone-200 px-3 py-2 text-left text-sm hover:border-teal-700"
-                    onClick={() => onSelectEscenario(r.escenario)}
-                  >
-                    <span className="font-medium text-stone-900">
-                      {r.rank}. {r.escenario.nombre}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-stone-600">
-                      {r.narrativa}
-                    </span>
-                  </button>
-                </li>
-              );
+                  <li key={key}>
+                    <button
+                      type="button"
+                      className="w-full rounded border border-stone-200 px-3 py-2 text-left text-sm hover:border-teal-700"
+                      onClick={() => onSelectEscenario(r.escenario)}
+                    >
+                      <span className="font-medium text-stone-900">
+                        {r.rank}. {r.escenario.nombre}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-stone-600">
+                        {r.narrativa}
+                      </span>
+                    </button>
+                  </li>
+                );
               })}
             </ol>
           )}

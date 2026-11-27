@@ -115,10 +115,13 @@ export function formatZodIssues(
   return [
     ...new Set(
       issues.map((issue) => {
-        const path = issue.path.filter((p) => typeof p === "string" || typeof p === "number").join(".");
+        const path = issue.path
+          .filter((p) => typeof p === "string" || typeof p === "number")
+          .join(".");
         const msg = issue.message;
         if (!path) return msg;
-        if (msg.startsWith(`${path}:`) || msg.startsWith(`${path} `)) return msg;
+        if (msg.startsWith(`${path}:`) || msg.startsWith(`${path} `))
+          return msg;
         return `${path}: ${msg}`;
       }),
     ),
@@ -138,5 +141,7 @@ export function parseEscenarioDoc(data: unknown): Escenario | null {
 /** Lista de IDs desde index.json local; ignora entradas inválidas. */
 export function parseIdList(data: unknown): string[] {
   if (!Array.isArray(data)) return [];
-  return data.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
+  return data.filter(
+    (x): x is string => typeof x === "string" && x.trim().length > 0,
+  );
 }

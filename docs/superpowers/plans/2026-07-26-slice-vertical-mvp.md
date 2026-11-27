@@ -106,15 +106,15 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 
 **Checkpoints de fase** (mismo protocolo; no omitir aunque la task ya hubiera commit intermedio):
 
-| Fase | Tras task | Mensaje tipo |
-|---|---|---|
-| Infra | 0 | `chore: private github and vercel bootstrap` |
-| Contratos | 1 | `docs: formulas v1 and firebase data contract` |
-| Scaffold | 2–3 | `chore(web): scaffold` / `feat(firebase): client and rules` |
-| ETL | 4–5 | `feat(etl): ...` |
-| Web pública | 6–7 | `feat(web): ...` |
-| Escenario | 8–9 | `feat(etl|web): ...` |
-| Admin + prod | 10–11 | `feat(admin): ...` / `chore: production checklist` |
+| Fase         | Tras task | Mensaje tipo                                                |
+| ------------ | --------- | ----------------------------------------------------------- |
+| Infra        | 0         | `chore: private github and vercel bootstrap`                |
+| Contratos    | 1         | `docs: formulas v1 and firebase data contract`              |
+| Scaffold     | 2–3       | `chore(web): scaffold` / `feat(firebase): client and rules` |
+| ETL          | 4–5       | `feat(etl): ...`                                            |
+| Web pública  | 6–7       | `feat(web): ...`                                            |
+| Escenario    | 8–9       | `feat(etl                                                   | web): ...` |
+| Admin + prod | 10–11     | `feat(admin): ...` / `chore: production checklist`          |
 
 ---
 
@@ -123,6 +123,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 0: Repo remoto privado y deploy pipeline
 
 **Files / acciones:**
+
 - Asegurar `.gitignore` (node_modules, .next, .env*, etl/data crudos, `*.pbf`, service accounts)
 - Primer commit de lo existente en `docs/` + README si aún no hay commits
 - `gh repo create minutos-bogota --private --source=. --remote=origin` (o nombre exacto del folder)
@@ -141,11 +142,13 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 1: Fórmulas v1 + esquema de datos
 
 **Files:**
+
 - Create: `docs/requisitos/02-formulas-v1.md`
 - Create: `docs/arquitectura/02-contrato-datos-firebase.md`
 - Create: `docs/superpowers/plans/2026-07-26-slice-vertical-mvp.md` (copia ejecutable de este plan)
 
 **Contenido obligatorio de fórmulas:**
+
 - `t_ref_s`: tiempo de referencia por tramo (longitud / velocidad libre OSM por clase vial).
 - `t_obs_s`: en v1 = `t_ref_s * factor_proxy` donde `factor_proxy` sale de ancla OMB (velocidad promedio ciudad/corredor si hay) o tabla por `highway` etiquetada **estimado**.
 - `demora_s = max(0, t_obs_s - t_ref_s)`; `demora_ratio = t_obs_s / t_ref_s`.
@@ -158,6 +161,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 - Costos UI: ciudadano = orden de magnitud COP; técnico = min–max.
 
 **Contenido contrato Firebase:**
+
 - Colecciones: `cortes/{id}`, `escenarios/{id}`, `authors` (uid allowlist).
 - Storage paths: `cortes/{id}/tramos.geojson`, `escenarios/{id}/geometria.geojson`.
 - Campos mínimos alineados al catálogo en [`docs/planes/02-catalogo-intervenciones-v1.md`](docs/planes/02-catalogo-intervenciones-v1.md).
@@ -173,12 +177,14 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 2: Monorepo app Next.js + tooling
 
 **Files:**
+
 - Create: `apps/web/` (Next.js App Router TS + Tailwind)
 - Create: `apps/web/.env.example`
 - Create: `.gitignore`, actualizar [`README.md`](README.md)
 - Create: `packages/schemas/` o `apps/web/src/lib/schemas/` con Zod (`Corte`, `Escenario`, `TramoProperties`)
 
 **Estructura UI inicial:**
+
 - `app/page.tsx` — shell mapa (placeholder)
 - `app/admin/page.tsx` — gate auth placeholder
 - `src/components/map/MapView.tsx`
@@ -193,6 +199,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 3: Firebase proyecto + rules + cliente
 
 **Files:**
+
 - Create: `apps/web/src/lib/firebase/client.ts`
 - Create: `firebase/firestore.rules`, `firebase/storage.rules`
 - Create: `apps/web/src/lib/firebase/types.ts` (tipos TS = contrato)
@@ -211,6 +218,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 4: Pipeline local OSM → tramos GeoJSON
 
 **Files:**
+
 - Create: `etl/README.md`
 - Create: `etl/pyproject.toml` o `requirements.txt`
 - Create: `etl/scripts/01_download_osm_extract.py` (Geofabrik CO + recorte bbox Norte)
@@ -231,6 +239,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 5: Publicar artefacto de corte a Firebase (CLI)
 
 **Files:**
+
 - Create: `etl/scripts/04_publish_corte.py` (o TS `scripts/publish-corte.ts` con Admin SDK)
 - Create: `etl/out/corte_piloto/corte.meta.json`
 
@@ -245,6 +254,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 6: Mapa + capa congestión + hallazgo
 
 **Files:**
+
 - Modify: `apps/web/app/page.tsx`
 - Create: `apps/web/src/components/map/DelayLayer.tsx`
 - Create: `apps/web/src/components/chrome/HallazgoBanner.tsx`
@@ -252,6 +262,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 - Create: `apps/web/src/lib/data/loadCorte.ts`
 
 **Comportamiento (cerrado UX):**
+
 - Primera vista: mapa light full + hallazgo (“En Autopista Norte, tramos en rojo demoran hasta X vs flujo libre”) + chip congestión ON.
 - Clic tramo → popup minutos + semáforo + badge confianza.
 - Sin panel lateral al cargar.
@@ -265,6 +276,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 7: Stub vista técnica + fuentes
 
 **Files:**
+
 - Create: `apps/web/src/components/chrome/VistaTecnicaToggle.tsx`
 - Create: `apps/web/src/components/chrome/FuentesModal.tsx`
 
@@ -280,6 +292,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 8: ETL/resultado del escenario `carril_pref`
 
 **Files:**
+
 - Create: `etl/scripts/05_build_scenario_carril_pref.py`
 - Create: `etl/out/escenario_piloto/resultados.json`
 
@@ -292,6 +305,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 9: UI escenario + panel C/B
 
 **Files:**
+
 - Create: `apps/web/src/components/scenarios/ScenarioList.tsx`
 - Create: `apps/web/src/components/scenarios/CompareToggle.tsx`
 - Create: `apps/web/src/components/scenarios/CostBenefitPanel.tsx`
@@ -310,6 +324,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 10: `/admin` login + publicar corte/escenario
 
 **Files:**
+
 - Create: `apps/web/app/admin/layout.tsx`, `login` flow
 - Create: `apps/web/src/components/admin/CorteEditor.tsx` (metadatos: título, hallazgo, estado, destacar)
 - Create: `apps/web/src/components/admin/PublishActions.tsx`
@@ -323,6 +338,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 ### Task 11: Harden + producción Vercel
 
 **Files:**
+
 - Modify: README (cómo correr web + etl + env + GitHub privado + Vercel)
 - Create: `apps/web/src/components/chrome/DisclaimerFooter.tsx`
 
@@ -339,6 +355,7 @@ Al terminar el trabajo de **cada** Task (0–11), el agente ejecuta el flujo aut
 Ejecutar Tasks **0 → 11** en serie. Tras cada task: **`/auto-commit` + `git push`**. Tras Task 6 ya hay demo en Vercel; tras 9 valor de producto; tras 10 flujo de autor.
 
 Al confirmar este plan:
+
 1. Guardar copia en `docs/superpowers/plans/2026-07-26-slice-vertical-mvp.md`
 2. Ejecutar con **subagent-driven-development** (recomendado) o inline con checkpoints
 3. Respetar protocolo `/auto-commit` + push privado + Vercel en cada task

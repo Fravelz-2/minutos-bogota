@@ -81,8 +81,8 @@ export function PublishActions({
         </p>
       ) : null}
       <p className="text-xs text-stone-500">
-        Checklist: Zod OK · hallazgo/título · path Storage · (opcional) GeoJSON subido.
-        Al marcar vigente se desmarca el vigente anterior.
+        Checklist: Zod OK · hallazgo/título · path Storage · (opcional) GeoJSON
+        subido. Al marcar vigente se desmarca el vigente anterior.
       </p>
     </div>
   );

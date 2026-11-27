@@ -3,7 +3,11 @@
 import { useCallback, useState } from "react";
 import type { MapLayerMouseEvent } from "react-map-gl/maplibre";
 import { DelayLayer } from "@/components/map/DelayLayer";
-import { MapView, type BBox, type MapViewState } from "@/components/map/MapView";
+import {
+  MapView,
+  type BBox,
+  type MapViewState,
+} from "@/components/map/MapView";
 import {
   hitLayerId,
   SPLIT_LAYER_IDS,
@@ -52,7 +56,9 @@ export function MapCanvas({
 }: Props) {
   const splitCompare = useUiStore((s) => s.splitCompare);
   const vistaTecnica = useUiStore((s) => s.vistaTecnica);
-  const showSplit = Boolean(vistaTecnica && splitCompare && comparar && dataAlt);
+  const showSplit = Boolean(
+    vistaTecnica && splitCompare && comparar && dataAlt,
+  );
   const labels = splitCompareLabels();
 
   const [popupPane, setPopupPane] = useState<SplitPane>("base");
@@ -62,7 +68,9 @@ export function MapCanvas({
   const activePopupPane = hit ? popupPane : "base";
   const activeSplitView = showSplit ? splitView : null;
 
-  const pickId = hitLayerId(comparar ? SPLIT_LAYER_IDS.esc : SPLIT_LAYER_IDS.base);
+  const pickId = hitLayerId(
+    comparar ? SPLIT_LAYER_IDS.esc : SPLIT_LAYER_IDS.base,
+  );
 
   const onClickBase = useCallback(
     (e: MapLayerMouseEvent) => {
@@ -99,14 +107,18 @@ export function MapCanvas({
             showNavigation={false}
           >
             {dataAlt ? (
-              <DelayLayer data={dataAlt} visible={congestionOn} id={SPLIT_LAYER_IDS.base} />
+              <DelayLayer
+                data={dataAlt}
+                visible={congestionOn}
+                id={SPLIT_LAYER_IDS.base}
+              />
             ) : null}
             {activePopupPane === "base" ? (
               <TramoPopup hit={hit} onClose={onHitClose} />
             ) : null}
           </MapView>
           {!dataAlt ? <EmptyMapHint message="Sin datos de realidad" /> : null}
-          <span className="pointer-events-none absolute left-3 top-3 z-10 rounded bg-white/90 px-2 py-1 text-xs font-medium text-stone-700">
+          <span className="pointer-events-none absolute top-3 left-3 z-10 rounded bg-white/90 px-2 py-1 text-xs font-medium text-stone-700">
             {labels.leftLabel}
           </span>
         </div>
@@ -122,14 +134,18 @@ export function MapCanvas({
             showNavigation
           >
             {data ? (
-              <DelayLayer data={data} visible={congestionOn} id={SPLIT_LAYER_IDS.esc} />
+              <DelayLayer
+                data={data}
+                visible={congestionOn}
+                id={SPLIT_LAYER_IDS.esc}
+              />
             ) : null}
             {activePopupPane === "esc" ? (
               <TramoPopup hit={hit} onClose={onHitClose} />
             ) : null}
           </MapView>
           {!data ? <EmptyMapHint message="Sin datos del escenario" /> : null}
-          <span className="pointer-events-none absolute left-3 top-3 z-10 rounded bg-amber-100/95 px-2 py-1 text-xs font-medium text-amber-900">
+          <span className="pointer-events-none absolute top-3 left-3 z-10 rounded bg-amber-100/95 px-2 py-1 text-xs font-medium text-amber-900">
             {labels.rightLabel}
           </span>
         </div>

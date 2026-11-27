@@ -115,8 +115,10 @@ async function loadFromFirebase(): Promise<PublishedBundle> {
       continue;
     }
     const path =
-      escenario.resultadosPath?.replace(/resultados\.json$/, "tramos_escenario.geojson") ||
-      `escenarios/${d.id}/tramos_escenario.geojson`;
+      escenario.resultadosPath?.replace(
+        /resultados\.json$/,
+        "tramos_escenario.geojson",
+      ) || `escenarios/${d.id}/tramos_escenario.geojson`;
     let escTramos: TramosGeoJSON;
     try {
       const raw = await fetchStorageJson(path);
@@ -193,7 +195,9 @@ export async function loadCorteByIdLocal(
     const corte = parseCorteDoc(await metaRes.json());
     const tramosRaw = await tramosRes.json();
     if (!corte || !isFeatureCollection(tramosRaw)) {
-      console.warn(`[loadPublished] Corte local inválido: ${corteId}, usando piloto`);
+      console.warn(
+        `[loadPublished] Corte local inválido: ${corteId}, usando piloto`,
+      );
       return loadCorteLocal();
     }
     return { corte, tramos: tramosRaw };

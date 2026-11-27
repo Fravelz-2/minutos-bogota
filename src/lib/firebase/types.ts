@@ -1,5 +1,1 @@
-export type {
-  Corte,
-  Escenario,
-  TramoProperties,
-} from "@/lib/schemas";
+export type { Corte, Escenario, TramoProperties } from "@/lib/schemas";

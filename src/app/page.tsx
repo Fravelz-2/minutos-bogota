@@ -15,7 +15,10 @@ import { CompareToggle } from "@/components/scenarios/CompareToggle";
 import { CostBenefitPanel } from "@/components/scenarios/CostBenefitPanel";
 import { RecommendationsPanel } from "@/components/reco/RecommendationsPanel";
 import { HistoryStrip } from "@/components/history/HistoryStrip";
-import { CORTE_DRAFT_KEY, type CorteDraft } from "@/components/admin/CorteEditor";
+import {
+  CORTE_DRAFT_KEY,
+  type CorteDraft,
+} from "@/components/admin/CorteEditor";
 import {
   loadCorteByIdLocal,
   loadPublished,
@@ -54,11 +57,13 @@ export default function HomePage() {
   const [bundle, setBundle] = useState<PublishedBundle | null>(null);
   const [corte, setCorte] = useState<Corte | null>(null);
   const [tramosBase, setTramosBase] = useState<TramosGeoJSON | null>(null);
-  const [tramosVigente, setTramosVigente] = useState<TramosGeoJSON | null>(null);
-  const [escenarios, setEscenarios] = useState<Escenario[]>([]);
-  const [escTramosById, setEscTramosById] = useState<Record<string, TramosGeoJSON>>(
-    {},
+  const [tramosVigente, setTramosVigente] = useState<TramosGeoJSON | null>(
+    null,
   );
+  const [escenarios, setEscenarios] = useState<Escenario[]>([]);
+  const [escTramosById, setEscTramosById] = useState<
+    Record<string, TramosGeoJSON>
+  >({});
   const [history, setHistory] = useState<Corte[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -179,13 +184,12 @@ export default function HomePage() {
   /** Comparar solo si hay geometría del escenario; evita data desalineada. */
   const canCompareEsc = Boolean(comparar && tramosEsc);
   const vigenteId = bundle?.corte.id ?? null;
-  const showingHistoric =
-    Boolean(
-      compareWithVigente &&
-        tramosVigente &&
-        selectedCorteId &&
-        selectedCorteId !== vigenteId,
-    );
+  const showingHistoric = Boolean(
+    compareWithVigente &&
+    tramosVigente &&
+    selectedCorteId &&
+    selectedCorteId !== vigenteId,
+  );
   const data = canCompareEsc
     ? tramosEsc
     : showingHistoric
@@ -352,7 +356,7 @@ export default function HomePage() {
       </header>
 
       <aside
-        className="pointer-events-none absolute bottom-0 right-0 z-10 flex w-full flex-col items-stretch gap-2 p-4 md:max-w-md md:p-6"
+        className="pointer-events-none absolute right-0 bottom-0 z-10 flex w-full flex-col items-stretch gap-2 p-4 md:max-w-md md:p-6"
         aria-label="Escenarios y recomendaciones"
       >
         <div className="pointer-events-auto flex justify-end md:hidden">
@@ -378,7 +382,9 @@ export default function HomePage() {
             onSelectEscenario={onSelectEscenario}
           />
           {escenarios.length ? <ScenarioList escenarios={escenarios} /> : null}
-          {escenarioActivo ? <CostBenefitPanel escenario={escenarioActivo} /> : null}
+          {escenarioActivo ? (
+            <CostBenefitPanel escenario={escenarioActivo} />
+          ) : null}
           <DisclaimerFooter />
         </div>
       </aside>

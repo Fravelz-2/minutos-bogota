@@ -5,11 +5,11 @@ Alineado con: `docs/requisitos/02-formulas-v1.md`, catálogo `docs/planes/02-cat
 
 ## Servicios
 
-| Servicio | Uso |
-|---|---|
-| Auth | Solo autor (email/password); visitantes sin cuenta |
-| Firestore | Metadatos de cortes y escenarios |
-| Storage | GeoJSON de tramos y geometrías de escenario |
+| Servicio  | Uso                                                |
+| --------- | -------------------------------------------------- |
+| Auth      | Solo autor (email/password); visitantes sin cuenta |
+| Firestore | Metadatos de cortes y escenarios                   |
+| Storage   | GeoJSON de tramos y geometrías de escenario        |
 
 ## Colecciones
 
@@ -40,8 +40,16 @@ Existir el doc = allowlist de escritura.
   "corredor": "autopista_norte_100_170",
   "tramosPath": "cortes/{corteId}/tramos.geojson",
   "fuentes": [
-    { "nombre": "OSM", "url": "https://www.openstreetmap.org", "nota": "Geometría vial" },
-    { "nombre": "Fórmulas v1", "url": "/docs interno", "nota": "Proxy demora estimado" }
+    {
+      "nombre": "OSM",
+      "url": "https://www.openstreetmap.org",
+      "nota": "Geometría vial"
+    },
+    {
+      "nombre": "Fórmulas v1",
+      "url": "/docs interno",
+      "nota": "Proxy demora estimado"
+    }
   ],
   "resumen": {
     "tramos": 0,
@@ -55,6 +63,7 @@ Existir el doc = allowlist de escritura.
 ```
 
 Reglas de producto:
+
 - A lo sumo un corte con `vigente == true` y `estado == publicado`.
 - Lectura pública solo si `estado == publicado`.
 
@@ -94,11 +103,11 @@ Reglas de producto:
 
 ## Storage paths
 
-| Path | Contenido |
-|---|---|
-| `cortes/{corteId}/tramos.geojson` | FeatureCollection LineString |
-| `escenarios/{escenarioId}/geometria.geojson` | Línea/polígono de intervención |
-| `escenarios/{escenarioId}/resultados.json` | Tramos con métricas escenario + scores |
+| Path                                         | Contenido                              |
+| -------------------------------------------- | -------------------------------------- |
+| `cortes/{corteId}/tramos.geojson`            | FeatureCollection LineString           |
+| `escenarios/{escenarioId}/geometria.geojson` | Línea/polígono de intervención         |
+| `escenarios/{escenarioId}/resultados.json`   | Tramos con métricas escenario + scores |
 
 ### Properties mínimas por feature en `tramos.geojson`
 
@@ -121,12 +130,14 @@ Reglas de producto:
 ## Security rules (intención)
 
 **Firestore**
+
 - `authors/{uid}`: lectura/escritura solo si `request.auth.uid == uid` (seed inicial vía Admin SDK / consola).
 - `cortes`, `escenarios`:
   - read: `estado == 'publicado'` OR autor autenticado en allowlist
   - write: autor autenticado con doc en `authors/{uid}`
 
 **Storage**
+
 - read: público para paths bajo cortes/escenarios publicados (o reglas por metadata; en v1: lectura autenticada + pública de objetos cuyo doc padre está publicado — simplificación slice: **lectura pública de `cortes/**` y `escenarios/**`**, escritura solo autor allowlist).
 
 ## Variables de entorno (web)

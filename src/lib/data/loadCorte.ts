@@ -87,7 +87,9 @@ export async function loadEscenariosLocal(): Promise<LoadedEscenario[]> {
   return [{ escenario, tramos: tramos as TramosGeoJSON }];
 }
 
-async function loadOneEscenarioLocal(id: string): Promise<LoadedEscenario | null> {
+async function loadOneEscenarioLocal(
+  id: string,
+): Promise<LoadedEscenario | null> {
   const base = `/data/escenarios/${id}`;
   const meta = await readJson(`${base}/escenario.meta.json`);
   if (meta == null) return null;
@@ -101,7 +103,9 @@ async function loadOneEscenarioLocal(id: string): Promise<LoadedEscenario | null
     return { escenario, tramos: tramosRaw };
   }
   // Reuse piloto geo if sibling missing
-  const fallback = await readJson("/data/escenario_piloto/tramos_escenario.geojson");
+  const fallback = await readJson(
+    "/data/escenario_piloto/tramos_escenario.geojson",
+  );
   if (fallback != null && isFeatureCollection(fallback)) {
     return { escenario, tramos: fallback };
   }

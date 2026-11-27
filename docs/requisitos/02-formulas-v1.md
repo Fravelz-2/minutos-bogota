@@ -16,15 +16,15 @@ donde `v_ref_mps = v_ref_kmh / 3.6`.
 
 ### Velocidades de referencia por clase OSM (`highway`)
 
-| highway | v_ref_kmh |
-|---|---|
-| motorway, motorway_link | 80 |
-| trunk, trunk_link | 60 |
-| primary, primary_link | 50 |
-| secondary, secondary_link | 40 |
-| tertiary, tertiary_link | 35 |
-| residential, living_street, unclassified, service | 25 |
-| (otro / desconocido) | 30 |
+| highway                                           | v_ref_kmh |
+| ------------------------------------------------- | --------- |
+| motorway, motorway_link                           | 80        |
+| trunk, trunk_link                                 | 60        |
+| primary, primary_link                             | 50        |
+| secondary, secondary_link                         | 40        |
+| tertiary, tertiary_link                           | 35        |
+| residential, living_street, unclassified, service | 25        |
+| (otro / desconocido)                              | 30        |
 
 Fuente de geometría: OSM. Etiqueta de confianza de `t_ref_s`: **media** (OSM + tabla fija).
 
@@ -38,14 +38,14 @@ t\_obs\_s = t\_ref\_s \times factor\_proxy
 
 ### Tabla `factor_proxy` por clase (etiqueta **estimado**)
 
-| highway | factor_proxy |
-|---|---|
-| motorway, motorway_link | 1.55 |
-| trunk, trunk_link | 1.70 |
-| primary, primary_link | 1.80 |
-| secondary, secondary_link | 1.65 |
-| tertiary, tertiary_link | 1.50 |
-| residential y resto | 1.35 |
+| highway                   | factor_proxy |
+| ------------------------- | ------------ |
+| motorway, motorway_link   | 1.55         |
+| trunk, trunk_link         | 1.70         |
+| primary, primary_link     | 1.80         |
+| secondary, secondary_link | 1.65         |
+| tertiary, tertiary_link   | 1.50         |
+| residential y resto       | 1.35         |
 
 Ancla documental (no sustituye tramo a tramo): indicadores de velocidad del Observatorio de Movilidad de Bogotá (OMB), cuando existan, se citan en el corte como contexto de ciudad; **no** se interpolan ciegamente a cada edge sin método explícito.
 
@@ -65,11 +65,11 @@ demora\_ratio = \frac{t\_obs\_s}{t\_ref\_s}
 
 ### Semáforo ciudadano
 
-| demora_ratio | semaforo |
-|---|---|
-| `< 1.25` | `verde` |
+| demora_ratio  | semaforo   |
+| ------------- | ---------- |
+| `< 1.25`      | `verde`    |
 | `1.25 – 1.75` | `amarillo` |
-| `> 1.75` | `rojo` |
+| `> 1.75`      | `rojo`     |
 
 UI ciudadana: minutos de demora ≈ `demora_s / 60`, redondeado a 1 decimal.
 
@@ -129,11 +129,11 @@ cobertura\_n = \mathrm{clamp}(cobertura\_raw / 5000,\ 0,\ 1)
 vale\_la\_pena = 0.4 \times eficiencia\_n + 0.3 \times cobertura\_n + 0.3 \times equidad\_n
 \]
 
-| vale_la_pena | veredicto |
-|---|---|
-| `≥ 0.66` | `vale` |
-| `0.33 – 0.66` | `dudoso` |
-| `< 0.33` | `no` |
+| vale_la_pena  | veredicto |
+| ------------- | --------- |
+| `≥ 0.66`      | `vale`    |
+| `0.33 – 0.66` | `dudoso`  |
+| `< 0.33`      | `no`      |
 
 ## 6. Costos en UI
 

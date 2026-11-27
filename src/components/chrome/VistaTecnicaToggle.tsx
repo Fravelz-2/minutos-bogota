@@ -49,7 +49,9 @@ export function VistaTecnicaToggle() {
         aria-expanded={vistaTecnica}
         onClick={toggle}
         className={`${chipBase} text-sm ${
-          vistaTecnica ? "bg-stone-800 text-white" : "bg-white/95 text-stone-700"
+          vistaTecnica
+            ? "bg-stone-800 text-white"
+            : "bg-white/95 text-stone-700"
         }`}
       >
         Vista técnica
@@ -61,7 +63,9 @@ export function VistaTecnicaToggle() {
             aria-pressed={sateliteOn}
             onClick={() => setSateliteOn(!sateliteOn)}
             className={`${chipBase} text-xs ${
-              sateliteOn ? "bg-stone-700 text-white" : "bg-white/95 text-stone-700"
+              sateliteOn
+                ? "bg-stone-700 text-white"
+                : "bg-white/95 text-stone-700"
             }`}
           >
             Satélite

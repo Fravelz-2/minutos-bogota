@@ -32,8 +32,8 @@ export function FeedbackForm() {
     >
       <h2 className="text-lg font-semibold text-stone-900">Comentarios</h2>
       <p className="text-sm text-stone-600">
-        Cuéntanos qué falta o qué no cuadra. Al enviar se abre tu cliente de correo
-        con el mensaje listo.
+        Cuéntanos qué falta o qué no cuadra. Al enviar se abre tu cliente de
+        correo con el mensaje listo.
       </p>
       <div className="block text-sm">
         <label htmlFor={nombreId} className="text-stone-800">
@@ -84,7 +84,7 @@ export function FeedbackForm() {
         >
           Si no se abrió el correo, escribe a{" "}
           <a
-            className="underline text-teal-800"
+            className="text-teal-800 underline"
             href={`mailto:${FEEDBACK_MAIL}`}
           >
             {FEEDBACK_MAIL}
